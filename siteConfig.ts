@@ -95,6 +95,7 @@ const getSiteConfig: SiteConfigProvider = () => {
         showEditThisPage: 'teachers',
         showEditThisPageOptions: ['github', 'github-dev', 'cms'],
         editThisPageCmsUrl: 'https://teaching-dev.gbsl.website/cms',
+        editThisPageCmsNewTab: true,
         tdevConfig: {
             taskStateOverview: {
                 hideTeachers: true
