@@ -7,12 +7,6 @@ import type { PluginOptions as PyodidePluginOptions } from '@tdev/pyodide-code/p
 import type { SiteConfigProvider } from '@tdev/siteConfig/siteConfig';
 import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
-import githubCmsPlugin from './packages/hfr/github-cms/plugin';
-import {
-    recommendedBeforeDefaultRemarkPlugins,
-    recommendedRehypePlugins,
-    recommendedRemarkPlugins
-} from './src/siteConfig/markdownPluginConfigs';
 import {
     accountSwitcher,
     blog,
@@ -100,7 +94,7 @@ const getSiteConfig: SiteConfigProvider = () => {
         ],
         showEditThisPage: 'teachers',
         showEditThisPageOptions: ['github', 'github-dev', 'cms'],
-        editThisPageCmsUrl: '/cms/',
+        editThisPageCmsUrl: 'https://teaching-dev.gbsl.website/cms',
         tdevConfig: {
             taskStateOverview: {
                 hideTeachers: true
@@ -245,13 +239,7 @@ const getSiteConfig: SiteConfigProvider = () => {
                         };
                     }
                 };
-            },
-            githubCmsPlugin({
-                pages: {},
-                remarkPlugins: recommendedRemarkPlugins,
-                rehypePlugins: recommendedRehypePlugins,
-                beforeDefaultRemarkPlugins: recommendedBeforeDefaultRemarkPlugins
-            })
+            }
         ],
         docs: {
             versions: VERSIONS,
@@ -264,20 +252,13 @@ const getSiteConfig: SiteConfigProvider = () => {
             sidebarCollapsible: true
         },
         blog: {},
-        dynamicRoutes: [
-            {
-                path: '/cms/',
-                component: '@hfr/github-cms/components'
-            }
-        ],
         apiDocumentProviders: [
             require.resolve('@tdev/netpbm-graphic/register'),
             require.resolve('@tdev/text-message/register'),
             require.resolve('@tdev/pyodide-code/register'),
             require.resolve('@tdev/brython-code/register'),
             require.resolve('@tdev/webserial/register'),
-            require.resolve('@tdev/page-read-check/register'),
-            require.resolve('@hfr/github-cms/register')
+            require.resolve('@tdev/page-read-check/register')
         ]
     };
 };

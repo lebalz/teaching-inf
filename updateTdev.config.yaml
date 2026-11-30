@@ -34,8 +34,6 @@ trackedElements:
     ignore:
       - migrate-tdev/migrations
       - migrate-tdev/actions
-  - src: packages/hfr/github-cms/
-    dst: packages/hfr/github-cms
   - src: updateSync/
     dst: updateSync
   - src: .prettierrc
