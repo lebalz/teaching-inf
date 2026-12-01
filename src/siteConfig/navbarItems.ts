@@ -14,12 +14,6 @@ export const docs: NavbarItem = {
 
 export const blog: NavbarItem = { to: '/blog', label: 'Blog', position: 'left' };
 
-export const cms: NavbarItem = {
-    to: '/cms',
-    label: 'CMS',
-    position: 'left'
-};
-
 export const gitHub: NavbarItem = {
     href: 'https://github.com/GBSL-Informatik/teaching-dev',
     label: 'GitHub',
@@ -36,6 +30,10 @@ export const accountSwitcher: NavbarItem = {
     position: 'right'
 };
 
+/**
+ * @deprecated images are saved through the dev server, the item renders nothing.
+ * Remove once the sites updated with migrate-tdev no longer reference it.
+ */
 export const devModeAccessLocalFS: NavbarItem = {
     type: 'custom-devModeAccessLocalFS',
     position: 'right'

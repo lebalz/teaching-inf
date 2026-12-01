@@ -7,10 +7,15 @@ import type { PluginOptions as PyodidePluginOptions } from '@tdev/pyodide-code/p
 import type { SiteConfigProvider } from '@tdev/siteConfig/siteConfig';
 import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
+import { githubCmsConfig } from './packages/hfr/github-cms/plugin';
+import {
+    recommendedBeforeDefaultRemarkPlugins,
+    recommendedRehypePlugins,
+    recommendedRemarkPlugins
+} from './src/siteConfig/markdownPluginConfigs';
 import {
     accountSwitcher,
     blog,
-    devModeAccessLocalFS,
     loginProfileButton,
     personalSpaceOverlay,
     requestTarget,
@@ -71,6 +76,13 @@ if (!process.env.DOCS_ONLY) {
     });
 }
 const getSiteConfig: SiteConfigProvider = () => {
+    const cmsConfig = githubCmsConfig({
+        pages: {},
+        remarkPlugins: recommendedRemarkPlugins,
+        rehypePlugins: recommendedRehypePlugins,
+        beforeDefaultRemarkPlugins: recommendedBeforeDefaultRemarkPlugins,
+        devOnly: true
+    });
     return {
         title: 'Informatik',
         tagline: 'Gymnasium Biel-Seeland',
@@ -86,15 +98,16 @@ const getSiteConfig: SiteConfigProvider = () => {
         navbarItems: [
             blog,
             taskStateOverview,
-            devModeAccessLocalFS,
             accountSwitcher,
             requestTarget,
             personalSpaceOverlay,
-            loginProfileButton
+            loginProfileButton,
+            ...cmsConfig.navbarItems
         ],
         showEditThisPage: 'teachers',
         showEditThisPageOptions: ['github', 'github-dev', 'cms'],
-        editThisPageCmsUrl: 'https://teaching-dev.gbsl.website/cms',
+        editThisPageCmsUrl:
+            process.env.NODE_ENV !== 'production' ? '/cms/' : 'https://teaching-dev.gbsl.website/cms',
         editThisPageCmsNewTab: true,
         tdevConfig: {
             taskStateOverview: {
@@ -240,7 +253,8 @@ const getSiteConfig: SiteConfigProvider = () => {
                         };
                     }
                 };
-            }
+            },
+            ...cmsConfig.plugins
         ],
         docs: {
             versions: VERSIONS,
@@ -252,6 +266,7 @@ const getSiteConfig: SiteConfigProvider = () => {
             includeCurrentVersion: true,
             sidebarCollapsible: true
         },
+        dynamicRoutes: [...cmsConfig.dynamicRoutes],
         blog: {},
         apiDocumentProviders: [
             require.resolve('@tdev/netpbm-graphic/register'),
@@ -259,7 +274,8 @@ const getSiteConfig: SiteConfigProvider = () => {
             require.resolve('@tdev/pyodide-code/register'),
             require.resolve('@tdev/brython-code/register'),
             require.resolve('@tdev/webserial/register'),
-            require.resolve('@tdev/page-read-check/register')
+            require.resolve('@tdev/page-read-check/register'),
+            ...cmsConfig.apiDocumentProviders
         ]
     };
 };

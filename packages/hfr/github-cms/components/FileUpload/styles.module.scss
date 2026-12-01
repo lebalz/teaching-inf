@@ -1,0 +1,66 @@
+.dragDrop {
+    background: #fff;
+    border-radius: var(--ifm-global-radius);
+    width: 100%;
+}
+.documentUploader {
+    border: 2px dashed var(--ifm-color-primary);
+    background-color: var(--ifm-color-emphasis-300);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: var(--ifm-global-radius);
+    cursor: pointer;
+
+    &.active {
+        border-color: var(--ifm-color-success);
+    }
+    &.dragover {
+        border-style: dotted;
+        background-color: var(--ifm-color-emphasis-500);
+    }
+
+    .uploadInfo {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        gap: 1em;
+        .info {
+            p {
+                margin: 0;
+                font-size: 16px;
+                &:first-child {
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+
+    .selectedFile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .fileInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    input[type='file'] {
+        display: none;
+    }
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+
+        width: 100%;
+    }
+}
