@@ -5,20 +5,20 @@
     {
       "id": "TDEV-STANDALONE-DRAWING",
       "type": "rectangle",
-      "x": 59.537049366030075,
-      "y": 103.00000027452256,
-      "width": 392.54237105288126,
-      "height": 154.00000014380788,
-      "strokeColor": "#1e1e1e",
+      "x": 65.74270651036171,
+      "y": 95.39603627452259,
+      "width": 533.8839908745741,
+      "height": 159.60396414380784,
+      "strokeColor": "#1e1e1ea1",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 1,
+      "strokeWidth": 0.05,
       "strokeStyle": "dotted",
       "roughness": 0,
       "opacity": 100,
       "locked": true,
       "version": 2,
-      "versionNonce": 1228617050,
+      "versionNonce": 1228617051,
       "index": "a0",
       "isDeleted": false,
       "angle": 0,
@@ -28,7 +28,11 @@
       "roundness": null,
       "boundElements": [],
       "updated": 1762766722692,
-      "link": null
+      "link": null,
+      "customData": {
+        "exportPadding": 2,
+        "scale": 4
+      }
     },
     {
       "id": "EM2Vi3qOne6z4MA4rXJGf",
@@ -295,10 +299,10 @@
     {
       "id": "bFJrCrpBinguCqmhYc4Jp",
       "type": "arrow",
-      "x": 223.35643638989634,
-      "y": 181.7989485505084,
-      "width": 109.38354929012038,
-      "height": 47.454668193678174,
+      "x": 224.68976463696666,
+      "y": 178.46560504464904,
+      "width": 110.7168775371907,
+      "height": 44.1213246878188,
       "angle": 0,
       "strokeColor": "#e03131",
       "backgroundColor": "transparent",
@@ -314,11 +318,11 @@
         "type": 2
       },
       "seed": 2020550682,
-      "version": 305,
-      "versionNonce": 1559530502,
+      "version": 313,
+      "versionNonce": 1776514636,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1762767523186,
+      "updated": 1796333245383,
       "link": null,
       "locked": false,
       "points": [
@@ -327,22 +331,19 @@
           0
         ],
         [
-          -46.26119384325423,
-          -33.70520486215392
+          -47.594522090324546,
+          -30.371861356294545
         ],
         [
-          -109.38354929012038,
-          -47.454668193678174
+          -110.7168775371907,
+          -44.1213246878188
         ]
       ],
-      "lastCommittedPoint": [
-        -113.13338992189367,
-        -61.829009600452565
-      ],
+      "lastCommittedPoint": null,
       "startBinding": {
         "elementId": "hiyBjITm-EnPkfK7vz10d",
-        "focus": 0.24686181966854867,
-        "gap": 10.006620538828969
+        "focus": 0.387815241210703,
+        "gap": 13.339964044688344
       },
       "endBinding": {
         "elementId": "zcVIG_29zB03-MuMkCulg",

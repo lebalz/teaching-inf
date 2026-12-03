@@ -3,13 +3,18 @@ page_id: 3aca4fb7-1b4c-4eea-8dc4-150b29d6ac2b
 ---
 
 import Strukto from '@tdev-components/VisualizationTools/Strukto';
+import Quiz from '@tdev-components/documents/Assessable/Quiz';
+import ChoiceAnswer from '@tdev-components/documents/Assessable/ChoiceAnswer';
+import TrueFalseAnswer from '@tdev-components/documents/Assessable/TrueFalseAnswer';
+import Hint from '@tdev-components/documents/Assessable/Feedback/Hint';
+import { points, multipleChoicePoints } from '@tdev-components/documents/Assessable/helpers/scoring';
 
 # 6. Variablen
 
 ## Einführung
 Im vorhergehenden Kapitel haben Sie Quadrate gezeichnet, deren Seitenlänge im Programm **fest eingebaut** waren. Manchmal sollen diese Werte aber auch **dynamisch festgelegt** werden - bspw. durch eine Benutzereingabe. Dazu muss das Programm die eingegebene Zahl als __Variable speichern__.
 
-Variablen kann man sich wie eine **Zügelbox** vorstellen, welche mit einem **Namen** angeschrieben ist. Der Name beschreibt, was sich in der Box befindet, damit man den Inhalt später auch wieder findet.
+Eine Variable kann man sich wie eine **Zügelbox** vorstellen, welche mit einem **Namen** angeschrieben ist. Der Name beschreibt, was sich in der Box befindet, damit man den Inhalt später auch wieder findet.
 
 ![Variable Zuweisen --width=300px](./images/assign-variable.webp)
 
@@ -59,6 +64,113 @@ Im obigen Beispiel wird der **initiale Wert** der Variable `anzahl` (12) mit dem
 :::finding[Merke: Gültigkeitsbereich]
 Die Variable wird **nicht rückwirkend** verändert. Solange eine Variable nicht überschrieben wird, besitzt sie den aktuell zugewiesenen Wert.
 :::
+
+### Quiz: Variablen
+
+Prüfen Sie Ihr Verständnis von Variablen. Sie können höchstens **7 Punkte** erreichen. Bei Fragen mit Mehrfachauswahl gibt es für jede falsch ausgewählte oder ausgelassene korrekte Antwort 1 Punkt Abzug, höchstens bis auf 0 Punkte.
+
+<Quiz id="c6e2c037-4707-481f-977d-db7ac7129f84" scoring={points(1)} randomizeOptions>
+
+<ChoiceAnswer correct={[2]}>
+Was gibt das folgende Programm aus?
+
+```py
+anzahl = 3
+print('anzahl')
+```
+
+1. `3`
+2. `anzahl`
+3. `anzahl 3`
+4. Es gibt einen Fehler.
+
+<Hint when="assessed">
+Wegen der Anführungszeichen ist `'anzahl'` ein Text und nicht die Variable. Ausgegeben wird deshalb der Text `anzahl`. Mit `print(anzahl)` würde der Wert `3` ausgegeben.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[3]}>
+Was gibt das folgende Programm aus?
+
+```py
+anzahl = 4
+anzahl = anzahl * 2
+anzahl = anzahl + 1
+print(anzahl)
+```
+
+1. `4`
+2. `5`
+3. `9`
+4. `10`
+
+<Hint when="assessed">
+Die Zeilen werden von oben nach unten ausgeführt: Zuerst ist `anzahl=4`, danach `anzahl=4*2=8` und schliesslich `anzahl=8+1=9`.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[1]}>
+Was gibt das folgende Programm aus?
+
+```py
+x = 5
+y = x + 2
+x = 10
+print(y)
+```
+
+1. `7`
+2. `12`
+3. `10`
+4. `5`
+
+<Hint when="assessed">
+Auf Zeile 2 wird `y` der Wert `5 + 2 = 7` zugewiesen. Das spätere Überschreiben von `x` verändert `y` **nicht rückwirkend**.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[4]}>
+Was gibt das folgende Programm aus?
+
+```py
+a = 3
+b = a
+a = a + 4
+print(a, b)
+```
+
+1. `7 7`
+2. `3 7`
+3. `3 3`
+4. `7 3`
+
+<Hint when="assessed">
+`b` erhält auf Zeile 2 den damaligen Wert von `a`, also `3`. Danach wird nur `a` auf `7` überschrieben, `b` bleibt `3`.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer multiple correct={[1, 3]} scoring={multipleChoicePoints(2, 1, false)}>
+Welche Zeilen sind gültige Zuweisungen in Python? Wählen Sie alle korrekten Antworten.
+
+1. `preis = 12`
+2. `12 = preis`
+3. `preis = preis + 1`
+4. `preis + 1 = 13`
+
+<Hint when="assessed">
+Links vom `=` muss genau ein Variablenname stehen, rechts der Wert, der zugewiesen wird. `preis = preis + 1` ist keine Gleichung, sondern bedeutet: «Berechne `preis + 1` und speichere das Resultat wieder in `preis`».
+</Hint>
+</ChoiceAnswer>
+
+<TrueFalseAnswer correct={false}>
+Eine Variable kann gleichzeitig zwei verschiedene Werte speichern.
+
+<Hint when="assessed">
+Wie in einer Zügelbox liegt immer nur ein Wert in der Variable. Eine neue Zuweisung verdrängt den bisherigen Wert.
+</Hint>
+</TrueFalseAnswer>
+
+</Quiz>
 
 :::aufgabe
 <Answer type="state" id="62c07ab2-e5a8-4217-8f69-b877055cfd43" />
@@ -110,8 +222,7 @@ print(anzahl)       # => 16, anzahl=16
 </Solution>
 :::
 
-:::finding[Gleichheitszeichen]
-<div className="compactDeflist">
+:::finding[Gleichheitszeichen]{.compactDeflist}
 Mathematik
 : `=` bedeutet "ist gleich"
 : Es handelt sich um eine Gleichung, die Reihenfolge spielt keine Rolle.
@@ -121,7 +232,6 @@ Programmierung
 : Der rechtsstehende Wert wird der linksstehenden Variable zugewiesen, die Reihenfolge ist **entscheidend**.
 : ✅ `anzahl = 12` beschreibt eine Zuweisung.
 : ❌ `12 = anzahl` ist ein Syntaxfehler.
-</div>
 :::
 
 # Variablenwert einlesen, verändern und ausgeben
@@ -199,6 +309,118 @@ grösse = input('Wie gross bist du [cm]?')
 print('Ich bin', grösse, 'cm gross')
 ```
 :::
+
+### Quiz: Eingabe und Umwandlung
+
+Prüfen Sie Ihr Verständnis von Eingaben und der Umwandlung mit `int` und `float`. Sie können höchstens **8 Punkte** erreichen. Bei Fragen mit Mehrfachauswahl gibt es für jede falsch ausgewählte oder ausgelassene korrekte Antwort 1 Punkt Abzug, höchstens bis auf 0 Punkte.
+
+<Quiz id="1fcf7ae3-343b-4f9d-8014-56fa735f19c4" scoring={points(1)} randomizeOptions>
+
+<TrueFalseAnswer correct={true}>
+Das Resultat von `input(...)` ist immer ein Text, auch wenn die Benutzer:in eine Zahl eingibt.
+
+<Hint when="assessed">
+`input` liefert immer einen Text. Um damit zu rechnen, muss er zuerst mit `int` oder `float` in eine Zahl umgewandelt werden.
+</Hint>
+</TrueFalseAnswer>
+
+<ChoiceAnswer correct={[3]}>
+Die Benutzer:in gibt `5` ein. Was geschieht?
+
+```py
+zahl = input('Zahl?')
+print(zahl + 3)
+```
+
+1. Es wird `8` ausgegeben.
+2. Es wird `5` ausgegeben.
+3. Es gibt einen Fehler, weil ein Text und eine Zahl nicht addiert werden können.
+4. Das Programm wartet auf eine zweite Eingabe.
+
+<Hint when="assessed">
+`zahl` enthält den Text `'5'` und keine Zahl. Python bricht mit einem `TypeError` ab. Zuerst muss `zahl = int(zahl)` ausgeführt werden.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[2]}>
+Die Benutzer:in gibt `5` ein. Was wird ausgegeben?
+
+```py
+zahl = input('Zahl?')
+zahl = int(zahl)
+print(zahl + 3)
+```
+
+1. `53`
+2. `8`
+3. `5 + 3`
+4. Es gibt einen Fehler.
+
+<Hint when="assessed">
+Nach `int(zahl)` enthält die Variable die ganze Zahl `5`. Deshalb wird `5 + 3 = 8` berechnet.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[2]}>
+Die Benutzer:in soll ihre Grösse in Metern eingeben, z.B. `1.75`. Welche Zeile wandelt die Eingabe in der Variable `grösse` passend um?
+
+1. `grösse = int(grösse)`
+2. `grösse = float(grösse)`
+3. `grösse = input(grösse)`
+4. `float = grösse`
+
+<Hint when="assessed">
+`1.75` ist eine Dezimalzahl, deshalb wird `float` verwendet. `int('1.75')` führt zu einem Fehler, weil der Text keine ganze Zahl darstellt.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer multiple correct={[1, 3]} scoring={multipleChoicePoints(2, 1, false)}>
+Bei welchen Eingaben funktioniert `zahl = int(zahl)` ohne Fehler? Wählen Sie alle korrekten Antworten.
+
+1. `12`
+2. `3.5`
+3. `-4`
+4. `zwölf`
+
+<Hint when="assessed">
+`int` kann nur Texte umwandeln, die eine ganze Zahl darstellen, also auch negative ganze Zahlen wie `-4`. Für `3.5` wird `float` benötigt, und `zwölf` ist keine Zahl.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[4]}>
+Die Benutzer:in gibt `60` ein. Was wird ausgegeben?
+
+```py
+gewicht = input('Wie schwer bist du [kg]?')
+gewicht = float(gewicht)
+gewicht = gewicht + 2
+print('Mit Rucksack:', gewicht, 'kg')
+```
+
+1. `Mit Rucksack: 602 kg`
+2. `Mit Rucksack: gewicht kg`
+3. Es gibt einen Fehler.
+4. `Mit Rucksack: 62.0 kg`
+
+<Hint when="assessed">
+`float` wandelt `'60'` in die Dezimalzahl `60.0` um. Nach dem Überschreiben ist `gewicht=62.0`. Dezimalzahlen werden immer mit Nachkommastelle ausgegeben.
+</Hint>
+</ChoiceAnswer>
+
+<ChoiceAnswer correct={[1]}>
+Wie wird eine Eingabe im Struktogramm dargestellt?
+
+1. Als Parallelogramm, in dem auch die Variable steht, welcher die Eingabe zugewiesen wird
+2. Als Rechteck ohne Variable
+3. Als Raute
+4. Gar nicht, Eingaben erscheinen nur im Code
+
+<Hint when="assessed">
+Eingaben werden mit einem Parallelogramm dargestellt, z.B. <span className="var">grösse</span> = Wie gross bist du [cm]?
+</Hint>
+</ChoiceAnswer>
+
+</Quiz>
 
 ::::aufgabe[Aufgabe 1 - BMI]
 <Answer type="state" id="cc20a8bd-6fd0-4d5a-bd18-970cf0d54d53" />
