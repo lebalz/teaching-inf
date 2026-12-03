@@ -106,8 +106,7 @@ const getSiteConfig: SiteConfigProvider = () => {
         ],
         showEditThisPage: 'teachers',
         showEditThisPageOptions: ['github', 'github-dev', 'cms'],
-        editThisPageCmsUrl:
-            process.env.NODE_ENV !== 'production' ? '/cms/' : 'https://teaching-dev.gbsl.website/cms',
+        editThisPageCmsUrl: 'https://teaching-dev.gbsl.website/cms',
         editThisPageCmsNewTab: true,
         tdevConfig: {
             taskStateOverview: {
