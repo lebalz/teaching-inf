@@ -79,13 +79,12 @@
 - cells:
     - 16.12.2026
     - Programmieren 2
-    - "\"Wettbewerb: Robotik\""
-  type: test
+    - Robotik
   icon: mdiRobotMowerOutline
 - cells:
     - 23.12.2026
     - Programmieren 2
-    - Game of Life
+    - Robotik
 - cells:
     - 30.12.2026
     - Winterferien
@@ -99,13 +98,14 @@
   type: holiday
   icon: mdiPineTreeVariantOutline
 - cells:
-    - 13.01.2027
-    - Netzwerke
-    - Protokolle, Schichtenmodell
+    - 12.01.2027
+    - Programmieren 2
+    - "\"Wettbewerb: Robotik\""
+  type: test
 - cells:
     - 20.01.2027
     - Netzwerke
-    - Routing, IP-Adresse
+    - Protokolle, Schichtenmodell
 - cells:
     - 20.01.2027
     - Notenschluss
@@ -115,7 +115,7 @@
 - cells:
     - 27.01.2027
     - Netzwerke
-    - TCP/IP
+    - Routing, IP-Adresse
 - cells:
     - 01.02.2027
     - Beginn Semester 2
@@ -125,11 +125,11 @@
 - cells:
     - 03.02.2027
     - Netzwerke
-    - DNS
+    - TCP/IP
 - cells:
     - 10.02.2027
     - Netzwerke
-    - ATProtokoll?
+    - DNS
 - cells:
     - 17.02.2027
     - Sportwoche
