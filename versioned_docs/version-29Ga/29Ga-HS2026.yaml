@@ -71,7 +71,7 @@
 - cells:
     - 02.12.2026
     - Programmieren 2
-    - Robotik
+    - ~~Robotik~~
 - cells:
     - 09.12.2026
     - Programmieren 2
@@ -80,7 +80,6 @@
     - 16.12.2026
     - Programmieren 2
     - Robotik
-  icon: mdiRobotMowerOutline
 - cells:
     - 23.12.2026
     - Programmieren 2
@@ -102,6 +101,7 @@
     - Programmieren 2
     - "\"Wettbewerb: Robotik\""
   type: test
+  icon: mdiRobotMowerOutline
 - cells:
     - 20.01.2027
     - Netzwerke
