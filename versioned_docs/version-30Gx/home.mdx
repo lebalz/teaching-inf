@@ -6,10 +6,35 @@ page_id: 30bafcda-5872-4f22-875a-c900d2b4042b
 
 import SemesterTable from '@tdev-components/SemesterTable';
 import { SortTimeTableByDate } from '@tdev/helpers/time';
+import DefinitionList from "@tdev-components/DefinitionList";
+import CmsText from '@tdev-components/documents/CmsText';
+import WithCmsText from '@tdev-components/documents/CmsText/WithCmsText';
 import hs2026 from './30Gx-HS2026.yaml';
 import hk2026 from './30Gx-HK-HS2026.yaml';
 
 # 30Gx Informatik
+
+:::info[Programmieren Zwischenprüfung]
+<WithCmsText 
+    entries={{
+        punkte: "b012374d-f062-44ce-8986-e90e3355c4d9",
+        note: "74b18497-88b5-44ea-bb28-c439623a8556", 
+    }}
+>
+    <DefinitionList>
+        <dt>Punkte</dt>
+        <dd>
+            <CmsText name="punkte" />{' '}/ 21
+        </dd>
+        <dt>Note</dt>
+        <dd>
+            <CmsText name="note" />
+        </dd>
+        <dt>Zählt</dt>
+        <dd>0.5</dd>
+    </DefinitionList>
+</WithCmsText>
+:::
 
 <Tabs lazy>
     <TabItem label="Einzellektion" value="gym1-hs-theorie">
