@@ -183,19 +183,19 @@
   type: holiday
   icon: mdiPineTreeVariantOutline
 - cells:
-    - 14.01.2027
+    - 13.01.2027
+    - Programmieren 2
+    - Robotik
+- cells:
+    - 20.01.2027
     - Programmieren 2
     - "\"Wettbewerb: Robotik\""
   type: test
   icon: mdiRobotMowerOutline
 - cells:
-    - 20.01.2027
-    - Netzwerke
-    - Protokolle, Schichtenmodell
-- cells:
     - 21.01.2027
     - Netzwerke
-    - Protokolle, Schichtenmodell
+    - 🚧
 - cells:
     - 20.01.2027
     - Notenschluss
@@ -205,11 +205,11 @@
 - cells:
     - 27.01.2027
     - Netzwerke
-    - Routing, IP-Adresse
+    - 🚧
 - cells:
     - 28.01.2027
     - Netzwerke
-    - Routing, IP-Adresse
+    - 🚧
 - cells:
     - 01.02.2027
     - Beginn Semester 2
@@ -219,19 +219,19 @@
 - cells:
     - 03.02.2027
     - Netzwerke
-    - TCP/IP
+    - 🚧
 - cells:
     - 04.02.2027
     - Netzwerke
-    - TCP/IP
+    - 🚧
 - cells:
     - 10.02.2027
     - Netzwerke
-    - DNS
+    - 🚧
 - cells:
     - 11.02.2027
     - Netzwerke
-    - DNS
+    - 🚧
 - cells:
     - 17.02.2027
     - Sportwoche
