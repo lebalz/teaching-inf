@@ -42,6 +42,8 @@ while True:
     elif sensoren[3] == 1 and sensoren[2] == 0:
         motor_run(Motor.LEFT, 40)
         motor_run(Motor.RIGHT, 0)
+    else:
+        motor_stop()
 ```
 
 :::aufgabe[Ausprobieren]
