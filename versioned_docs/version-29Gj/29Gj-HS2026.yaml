@@ -189,13 +189,7 @@
 - cells:
     - 20.01.2027
     - Programmieren 2
-    - "\"Wettbewerb: Robotik\""
-  type: test
-  icon: mdiRobotMowerOutline
-- cells:
-    - 21.01.2027
-    - Netzwerke
-    - 🚧
+    - Robotik
 - cells:
     - 20.01.2027
     - Notenschluss
@@ -204,12 +198,10 @@
   icon: mdiFlagCheckered
 - cells:
     - 27.01.2027
-    - Netzwerke
-    - 🚧
-- cells:
-    - 28.01.2027
-    - Netzwerke
-    - 🚧
+    - Programmieren 2
+    - "\"Wettbewerb: Robotik\""
+  type: test
+  icon: mdiRobotMowerOutline
 - cells:
     - 01.02.2027
     - Beginn Semester 2
