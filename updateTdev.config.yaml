@@ -34,6 +34,8 @@ trackedElements:
     ignore:
       - migrate-tdev/migrations
       - migrate-tdev/actions
+  - src: tdev-website/website/pyodide/grid/
+    dst: website/pyodide/grid/
   - src: packages/hfr/github-cms/
     dst: packages/hfr/github-cms/
   - src: updateSync/

@@ -2,14 +2,16 @@ import type { ExecutionEventSource } from '@tdev/pyodide-code/events';
 import type { WorkerContext } from '@tdev/pyodide-code/extensions';
 import type { PyBuffer, PyBufferView } from 'pyodide/ffi';
 import {
+    defaultGridScale,
     MAX_CANVAS_DIMENSION,
     MAX_GRID_CELLS,
+    toCanvasColor,
     type GridCells,
     type GridFrame,
     type GridText
 } from '../../protocol';
+import { parseTextGrid, type TextColors } from '../textGrid';
 
-const TRANSPARENT = 'rgba(0,0,0,0)';
 const DEFAULT_TEXT = { text: '', color: 'black', scale: 0.8 };
 
 export default class WorkerGrid {
@@ -32,7 +34,7 @@ export default class WorkerGrid {
         cols: number,
         color = '',
         palette?: string[],
-        scale = Math.max(1, Math.floor(500 / Math.max(rows, cols)))
+        scale = defaultGridScale(rows, cols)
     ) {
         this.validateDimensions(rows, cols, scale);
         this.context = context;
@@ -47,6 +49,19 @@ export default class WorkerGrid {
         if (color !== '') {
             this.fill(color);
         }
+    }
+
+    static fromText(
+        context: WorkerContext<GridFrame>,
+        id: string,
+        text: string,
+        colors?: TextColors,
+        scale?: number
+    ): WorkerGrid {
+        const { rows, cols, palette, cells } = parseTextGrid(text, colors);
+        const grid = new WorkerGrid(context, id, rows, cols, '', palette, scale);
+        grid.cells.set(cells);
+        return grid;
     }
 
     get palette(): readonly string[] {
@@ -116,19 +131,26 @@ export default class WorkerGrid {
         }
         this.rendering = true;
         try {
-            await this.context.sendAndWait(this.grid_id, {
-                rows: this.rows,
-                cols: this.cols,
-                scale: this.scale,
-                cells: this.cells.slice(),
-                palette: [...this.colors],
-                text: [...this.labels.values()]
-                    .filter(({ text }) => text !== '')
-                    .map((label) => ({ ...label }))
-            });
+            await this.context.sendAndWait(this.grid_id, this.createFrame());
         } finally {
             this.rendering = false;
         }
+    }
+
+    /** Sends the current state without waiting until it is drawn. */
+    show() {
+        this.context.send(this.grid_id, this.createFrame());
+    }
+
+    private createFrame(): GridFrame {
+        return {
+            rows: this.rows,
+            cols: this.cols,
+            scale: this.scale,
+            cells: this.cells.slice(),
+            palette: [...this.colors],
+            text: [...this.labels.values()].filter(({ text }) => text !== '').map((label) => ({ ...label }))
+        };
     }
 
     private validateDimensions(rows: number, cols: number, scale: number) {
@@ -196,7 +218,7 @@ export default class WorkerGrid {
         if (typeof color !== 'string') {
             throw new Error('Cell colors must be CSS color strings.');
         }
-        return color === '' ? TRANSPARENT : color;
+        return toCanvasColor(color);
     }
 
     private validatePalette(palette: string[]): string[] {

@@ -30,12 +30,18 @@ await board.render()
 
 `gridId`, `grid_id`
 : Verbinden die Zeichenfläche mit dem Python-Gitter. Mehrere Ansichten derselben ID teilen die Anzeige; unabhängige Gitter benötigen unterschiedliche IDs.
+`width`
+: Optionale Anzeigebreite der Zeichenfläche, z. B. `width={300}` (Pixel) oder `width="20em"`. Das Gitter wird zentriert und nie breiter als der verfügbare Platz. Bis zum ersten `render()` erscheint ein kleiner Platzhalter.
+`picture`, `colors`
+: Optionales Textbild, das bis zum ersten `render()` angezeigt wird, z. B. `<Grid gridId="board" picture={level} colors={{ '.': 'white', x: 'navy' }} />`, wobei `level` ein mehrzeiliger String wie `'..x..\nxxxxx'` ist. Das Format entspricht `Grid.from_text()`; Python kennt dieses Bild aber nicht und muss es bei Bedarf selbst mit `from_text()` erstellen.
 `board[row][col]`
 : Liefert eine leichte Zellansicht mit `color`, `text`, `text_color`, `text_scale`, `row`, `col` und `get(offset_x, offset_y)`. Die Nachbarsuche verbindet gegenüberliegende Ränder.
 `board.set_cells(values, palette=None)`
 : Übernimmt einen zusammenhängenden zweidimensionalen Integer-Buffer mit der Form `(rows, cols)`. Die Werte sind Indizes der bei `Grid(..., palette=colors)` oder bei `set_cells()` angegebenen Farbliste.
 `await board.render()`
 : Überträgt den vollständigen Zustand. Warte den Aufruf ab, bevor du erneut renderst. Farben und Text werden bis dahin nur im Worker geändert.
+`board.show()`
+: Synchrone Variante von `render()` für Skripte ohne `async`/`await`. Überträgt den Zustand, ohne auf die Darstellung zu warten.
 
 Für grosse Gitter werden die Zellen kompakt gespeichert. NumPy erlaubt eine Berechnung ohne Python-Schleife über jede Zelle:
 
