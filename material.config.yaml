@@ -114,8 +114,6 @@
     ignore:
       - _category_.yml
       - index.mdx
-      - 08-Verzweigungen
-      - 09-While
       - 10-Rueckgabewerte
       - 12-rekursion
       - 16-modulo
